@@ -3,6 +3,7 @@
  * Electron 主进程入口
  */
 const { app, BrowserWindow, ipcMain, shell, Menu } = require('electron');
+const fs = require('fs');
 const path = require('path');
 const { Store } = require('./store');
 const { fetchFeed, resolveFeedUrl } = require('./fetcher');
@@ -21,6 +22,17 @@ app.disableHardwareAcceleration();
 app.commandLine.appendSwitch('disable-gpu');
 app.commandLine.appendSwitch('disable-gpu-compositing');
 app.commandLine.appendSwitch('in-process-gpu');
+
+// 安装版：把用户数据（数据库等）放进安装目录的 data 文件夹，随安装盘走；
+// 目录不可写（例如装进了受保护的系统目录）时自动回退到系统默认的 %APPDATA%
+if (app.isPackaged) {
+  try {
+    const portableData = path.join(path.dirname(app.getPath('exe')), 'data');
+    fs.mkdirSync(portableData, { recursive: true });
+    fs.accessSync(portableData, fs.constants.W_OK);
+    app.setPath('userData', portableData);
+  } catch { /* 回退到默认位置 */ }
+}
 
 let win = null;
 let store = null;

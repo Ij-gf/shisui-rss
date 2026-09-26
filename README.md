@@ -68,7 +68,7 @@ npm run dist
 
 产物位于 `dist/`：
 
-- `拾穗 RSS Setup <版本>.exe` —— 安装包，安装后自动创建桌面与开始菜单快捷方式；
+- `拾穗 RSS Setup <版本>.exe` —— 安装向导，可自行选择安装目录（默认指向 `D:\shisui`），并创建桌面与开始菜单快捷方式；
 - `dist/win-unpacked/拾穗 RSS.exe` —— 免安装绿色版。
 
 ## 常见问题：安装时下载 Electron 失败
@@ -100,7 +100,8 @@ npm run content          # 正文渲染完整性：白名单清洗断言 + 截�
 
 ## 数据位置
 
-- 数据库：`%APPDATA%/shisui-rss/shisui/shisui.db`（SQLite，WAL 模式）
+- **安装版**：数据库随安装目录走 —— 位于 `<安装目录>\data\shisui\shisui.db`（例如装在 `D:\shisui`，数据库就在 `D:\shisui\data\shisui\shisui.db`；SQLite，WAL 模式）。卸载程序时数据目录会保留。
+- **开发模式**（`npm start`）：数据库在 `%APPDATA%/shisui-rss/shisui/shisui.db`。
 - 表结构：`feeds`（订阅源，含简介与博主邮箱）、`articles`（文章、全文、已读、收藏）、`meta`（调度时间戳、邮箱配置）
 
 ## 目录结构

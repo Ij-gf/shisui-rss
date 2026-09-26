@@ -52,11 +52,13 @@
       "icon": "build/icon.ico"
     },
     "nsis": {
-      "oneClick": true,
+      "oneClick": false,
       "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "拾穗 RSS"
+      "shortcutName": "拾穗 RSS",
+      "include": "build/installer.nsh"
     }
   }
 }
