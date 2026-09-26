@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; img-src http: https: data:; media-src http: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self';" />
+  <title>拾穗 · RSS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <header class="masthead">
+      <div class="masthead-row">
+        <h1 class="masthead-title">拾穗</h1>
+        <span class="masthead-sub">RSS</span>
+      </div>
+      <div class="masthead-date" id="mastheadDate"></div>
+    </header>
+
+    <nav class="collections" id="collections">
+      <button class="collection-item" data-collection="all">
+        <span class="collection-name">全部文章</span>
+        <span class="count" data-count="all"></span>
+      </button>
+      <button class="collection-item" data-collection="starred">
+        <span class="collection-name">收藏</span>
+        <span class="count" data-count="starred"></span>
+      </button>
+    </nav>
+
+    <div class="feeds-head">
+      <span class="feeds-label">订阅源</span>
+      <button class="icon-btn" id="btnRefreshAll" title="立即刷新全部">
+        <svg viewBox="0 0 24 24"><path d="M20 11A8 8 0 0 0 5.6 6.6L4 8.4M4 4v4.4h4.4M4 13a8 8 0 0 0 14.4 4.4L20 15.6M20 20v-4.4h-4.4"/></svg>
+      </button>
+    </div>
+    <ul class="feed-list" id="feedList"></ul>
+
+    <footer class="side-foot">
+      <div class="side-row">
+        <div class="side-note" id="updateNote">每日 23:00 更新</div>
+        <button class="text-btn" id="btnMailSettings" title="配置 QQ 邮箱与授权码">邮箱设置</button>
+      </div>
+      <div class="side-actions">
+        <button class="btn btn-accent" id="btnAdd">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          添加订阅
+        </button>
+        <button class="text-btn" id="btnImportOPML" title="从 OPML 文件批量导入订阅">导入 OPML</button>
+        <button class="text-btn" id="btnExport" title="导出为 OPML">导出</button>
+      </div>
+    </footer>
+  </aside>
+
+  <section class="list-pane">
+    <header class="list-head">
+      <div class="list-head-text">
+        <h2 class="list-title" id="listTitle">全部文章</h2>
+        <div class="list-subtitle" id="listSubtitle" hidden>
+          <span id="listSubtitleDesc"></span>
+          <a id="listSubtitleMail" hidden></a>
+        </div>
+      </div>
+      <div class="list-tools">
+        <div class="seg" id="filterSeg">
+          <button data-filter="all" class="active">全部</button>
+          <button data-filter="unread">未读</button>
+        </div>
+        <button class="icon-btn" id="btnMarkAll" title="全部标为已读">
+          <svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="search-row">
+      <svg class="search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input type="search" id="searchInput" placeholder="搜索文章标题…" />
+    </div>
+    <ul class="article-list" id="articleList"></ul>
+    <div class="list-empty" id="listEmpty" hidden>
+      <div class="empty-glyph" aria-hidden="true"></div>
+      <p class="empty-text" id="emptyText"></p>
+    </div>
+  </section>
+
+  <main class="reader" id="reader">
+    <div class="reader-empty" id="readerEmpty">
+      <div class="reader-empty-mark">穗</div>
+      <p>从左侧选一篇文章开始阅读</p>
+    </div>
+    <article class="reader-article" id="readerArticle" hidden>
+      <header class="art-head">
+        <div class="art-meta">
+          <span class="art-source" id="artSource"></span>
+          <span class="art-dot">·</span>
+          <time class="art-date" id="artDate"></time>
+        </div>
+        <div class="art-actions">
+          <button class="icon-btn" id="btnMail" title="发邮件给博主">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </button>
+          <button class="icon-btn" id="btnStar" title="收藏">
+            <svg viewBox="0 0 24 24" class="star"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+          </button>
+          <button class="text-btn" id="btnFull">抓取全文</button>
+          <button class="icon-btn" id="btnOpen" title="在浏览器打开原文">
+            <svg viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8.5 8.5M9 6H6.5A2.5 2.5 0 0 0 4 8.5v9A2.5 2.5 0 0 0 6.5 20h9a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
+          </button>
+        </div>
+      </header>
+      <h1 class="art-title" id="artTitle"></h1>
+      <div class="art-author" id="artAuthor" hidden></div>
+      <div class="prose" id="artBody"></div>
+      <div class="full-note" id="fullNote" hidden>以上内容由网页抓取生成，可能与原文排版略有出入。</div>
+    </article>
+  </main>
+
+  <dialog class="add-dialog" id="addDialog">
+    <div class="dialog-head">
+      <h3>添加订阅</h3>
+      <div class="dialog-mode seg" id="modeSeg">
+        <button data-mode="single" class="active">单个</button>
+        <button data-mode="batch">批量</button>
+      </div>
+      <button class="icon-btn dialog-close" id="btnDialogClose" title="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <!-- 单个模式：链接 + 简介 + 邮箱 -->
+    <div id="singleFields">
+      <label class="field">
+        <span class="field-label">订阅链接 <em>必填</em></span>
+        <input type="url" id="feedUrlInput" placeholder="https://example.com/feed 或博客主页地址" spellcheck="false" />
+      </label>
+      <label class="field">
+        <span class="field-label">简介 <em>选填</em></span>
+        <textarea id="feedDescInput" rows="3" placeholder="一两句话介绍这个订阅源，会显示在订阅列表里"></textarea>
+      </label>
+      <label class="field">
+        <span class="field-label">博主邮箱 <em>选填</em></span>
+        <input type="email" id="feedEmailInput" placeholder="author@example.com" spellcheck="false" />
+      </label>
+      <p class="dialog-hint">填博客主页也可以，我会自动找到它的 RSS 地址。</p>
+    </div>
+
+    <!-- 批量模式：每行一个链接 -->
+    <div id="batchFields" hidden>
+      <p class="dialog-hint">每行粘贴一个 RSS 链接，可一次导入多个：</p>
+      <textarea id="addTextarea" rows="8" spellcheck="false"
+        placeholder="https://example.com/feed&#10;https://another.site/rss"></textarea>
+      <div class="presets">
+        <span class="presets-label">或一键导入：</span>
+        <button class="chip" data-preset="zh">中文科技精选</button>
+        <button class="chip" data-preset="en">英文科技精选</button>
+        <button class="chip" data-preset="dev">开发 · 设计</button>
+        <button class="chip" data-preset="curated">精选四源 · AI/航天/财经</button>
+      </div>
+    </div>
+
+    <div class="dialog-foot">
+      <button class="btn btn-accent" id="btnAddConfirm">导入</button>
+    </div>
+    <div class="import-results" id="importResults" hidden></div>
+  </dialog>
+
+  <!-- 编辑订阅弹窗 -->
+  <dialog class="add-dialog" id="editDialog">
+    <div class="dialog-head">
+      <h3>编辑订阅</h3>
+      <button class="icon-btn" id="btnEditClose" title="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <label class="field">
+      <span class="field-label">订阅链接 <em>必填</em></span>
+      <input type="url" id="editUrlInput" spellcheck="false" />
+    </label>
+    <label class="field">
+      <span class="field-label">名称 <em>选填，留空沿用源标题</em></span>
+      <input type="text" id="editTitleInput" spellcheck="false" />
+    </label>
+    <label class="field">
+      <span class="field-label">简介 <em>选填</em></span>
+      <textarea id="editDescInput" rows="3"></textarea>
+    </label>
+    <label class="field">
+      <span class="field-label">博主邮箱 <em>选填，填了才能给博主发邮件</em></span>
+      <input type="email" id="editEmailInput" spellcheck="false" />
+    </label>
+    <div class="dialog-foot">
+      <button class="btn btn-accent" id="btnEditSave">保存修改</button>
+    </div>
+    <div class="form-note" id="editNote" hidden></div>
+  </dialog>
+
+  <!-- 邮件弹窗 -->
+  <dialog class="add-dialog" id="mailDialog">
+    <div class="dialog-head">
+      <h3>发邮件给博主</h3>
+      <button class="icon-btn" id="btnMailClose" title="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <!-- 未配置 QQ 邮箱时：先填发件设置 -->
+    <div id="mailSetup" hidden>
+      <p class="dialog-hint" style="margin:0 0 12px">首次使用需要设置发件邮箱。QQ 邮箱请在「设置 → 账号 → 开启 SMTP 服务」生成<b>授权码</b>（不是登录密码）。</p>
+      <label class="field">
+        <span class="field-label">QQ 邮箱 <em>必填</em></span>
+        <input type="email" id="mailFromInput" placeholder="you@qq.com" spellcheck="false" />
+      </label>
+      <label class="field">
+        <span class="field-label">授权码 <em>必填</em></span>
+        <input type="password" id="mailCodeInput" placeholder="QQ 邮箱 SMTP 授权码" spellcheck="false" />
+      </label>
+      <div class="dialog-foot">
+        <button class="btn btn-accent" id="btnMailSaveConfig">保存并继续</button>
+      </div>
+    </div>
+
+    <!-- 已配置：写信 -->
+    <div id="mailCompose" hidden>
+      <div class="mail-to">
+        <span class="field-label" style="margin:0">收件人</span>
+        <span class="mail-to-addr" id="mailToAddr"></span>
+      </div>
+      <label class="field">
+        <span class="field-label">主题</span>
+        <input type="text" id="mailSubjectInput" spellcheck="false" />
+      </label>
+      <label class="field">
+        <span class="field-label">正文</span>
+        <textarea id="mailBodyInput" rows="8" spellcheck="false"></textarea>
+      </label>
+      <div class="dialog-foot mail-foot">
+        <span class="mail-status" id="mailStatus"></span>
+        <button class="btn btn-accent" id="btnMailSend">发送</button>
+      </div>
+    </div>
+
+    <!-- 订阅源没留邮箱 -->
+    <div id="mailNoAddr" hidden>
+      <p class="dialog-hint" style="margin:12px 0">这个订阅源没有填写博主邮箱，无法发送。编辑订阅源补上邮箱后即可使用。</p>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

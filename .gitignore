@@ -1,0 +1,19 @@
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 运行时数据（数据库、截图等）
+*.db
+*.db-wal
+*.db-shm
+shots/
+
+# 安全扫描工具缓存
+.mimosa/
+
+# 系统文件
+Thumbs.db
+.DS_Store
+
+# 日志
+*.log

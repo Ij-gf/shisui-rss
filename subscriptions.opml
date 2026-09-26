@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>拾穗 RSS · 完整订阅包（8 源）</title>
+    <dateCreated>2026-09-26</dateCreated>
+    <ownerName>拾穗 RSS</ownerName>
+  </head>
+  <body>
+    <!-- 国内 · 综合资讯 -->
+    <outline text="国内 · 综合资讯">
+      <outline type="rss" text="36氪" title="36氪" description="国内商业科技媒体：AI、机器人、航空航天产业与财经快讯" xmlUrl="https://www.36kr.com/feed" htmlUrl="https://www.36kr.com"/>
+      <outline type="rss" text="煎蛋" title="煎蛋" description="热点新闻与趣图趣文（源内只有摘要，打开文章自动抓取全文）" xmlUrl="https://jandan.net/rss" htmlUrl="https://jandan.net"/>
+    </outline>
+
+    <!-- 国际科技资讯 -->
+    <outline text="科技资讯">
+      <outline type="rss" text="Hacker News" title="Hacker News: Front Page" description="Y Combinator 社区首页：技术圈热点风向标" xmlUrl="https://hnrss.org/frontpage" htmlUrl="https://news.ycombinator.com"/>
+      <outline type="rss" text="TechCrunch" title="TechCrunch" description="创业公司与风险投资的第一手科技商业报道" xmlUrl="https://techcrunch.com/feed/" htmlUrl="https://techcrunch.com"/>
+      <outline type="rss" text="IEEE Spectrum" title="IEEE Spectrum" description="IEEE 会刊：电子、机器人、AI 与航空航天工程前沿" xmlUrl="https://spectrum.ieee.org/customfeeds/feed/all-topics/rss" htmlUrl="https://spectrum.ieee.org"/>
+    </outline>
+
+    <!-- 个人博客 -->
+    <outline text="个人博客">
+      <outline type="rss" text="c00per的博客" title="c00per的博客" description="c00per.icu 个人技术博客" xmlUrl="https://c00per.icu/rss.xml" htmlUrl="https://c00per.icu"/>
+      <outline type="rss" text="光昭" title="光昭" description="pyrzo.com 个人博客" xmlUrl="https://www.pyrzo.com/feed/" htmlUrl="https://www.pyrzo.com"/>
+      <outline type="rss" text="他说" title="他说" description="090909.top 个人博客" xmlUrl="https://090909.top/atom.xml" htmlUrl="https://090909.top"/>
+    </outline>
+  </body>
+</opml>
