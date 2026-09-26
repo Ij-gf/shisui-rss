@@ -1,6 +1,7 @@
 # 依赖与构建产物
 node_modules/
 dist/
+package-lock.json
 
 # 运行时数据（数据库、截图等）
 *.db

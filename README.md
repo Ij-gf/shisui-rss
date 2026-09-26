@@ -71,6 +71,22 @@ npm run dist
 - `拾穗 RSS Setup <版本>.exe` —— 安装包，安装后自动创建桌面与开始菜单快捷方式；
 - `dist/win-unpacked/拾穗 RSS.exe` —— 免安装绿色版。
 
+## 常见问题：安装时下载 Electron 失败
+
+`npm install` 阶段 electron 的安装脚本需要下载平台二进制文件。仓库已内置 `.npmrc`，自动使用国内镜像（npmmirror）下载 Electron 与打包工具链，**正常情况下直接 `npm install` 即可，无需任何配置**。
+
+若网络仍异常（如公司代理拦截 HTTPS 导致证书报错），可手动指定镜像环境变量：
+
+**PowerShell：**
+
+```powershell
+$env:ELECTRON_MIRROR = "https://npmmirror.com/mirrors/electron/"
+$env:ELECTRON_BUILDER_BINARIES_MIRROR = "https://npmmirror.com/mirrors/electron-builder-binaries/"
+npm install
+```
+
+若之前安装失败过，先删除 `node_modules` 目录再重试。国际用户如偏好官方源，删除项目根目录的 `.npmrc` 文件即可。
+
 ## 测试
 
 ```bash
